@@ -227,3 +227,31 @@ input[type="submit"], input[type="button"], button.aspNet-Button{}
   .ac-list-card{flex-direction:column; align-items:flex-start;}
   .ac-list-card img{width:100%; height:180px;}
 }
+
+/* ===== Submission polish (consistent look on every page) ===== */
+.ac-navbar{position:sticky; top:0; z-index:1030;}
+.ac-main{padding-bottom:10px;}
+.ac-main h2, .ac-main h3{color:var(--ac-navy);}
+/* Inputs on pages that are not inside .ac-form-body (reports, grids, details view) */
+.ac-main input[type="text"], .ac-main input[type="password"], .ac-main input[type="email"],
+.ac-main input[type="number"], .ac-main input[type="date"], .ac-main input[type="time"],
+.ac-main textarea, .ac-main select{
+  border-radius:10px; border:1px solid #ced8e3; padding:9px 13px; min-height:42px; background:#fff;
+}
+.ac-main input:focus, .ac-main textarea:focus, .ac-main select:focus{
+  border-color:#9bb7da; box-shadow:0 0 0 .2rem rgba(31,63,99,.10); outline:none;
+}
+/* Default ASP.NET buttons (CommandField etc.) get the same red button look */
+.ac-main input[type="submit"], .ac-main input[type="button"]{
+  background:var(--ac-red); border:1px solid var(--ac-red); color:#fff;
+  padding:8px 22px; border-radius:10px; font-weight:700; cursor:pointer;
+}
+.ac-main input[type="submit"]:hover, .ac-main input[type="button"]:hover{background:var(--ac-red-dark);}
+/* GridView / table links and headers */
+.ac-main table a{color:var(--ac-navy); font-weight:600;}
+.ac-grid-wrap table th{letter-spacing:.3px;}
+/* Images inside content blocks */
+.ac-content img{max-width:100%; height:auto; border-radius:10px;}
+/* Page title bar spacing on inner pages */
+.page-title-bar h2{font-size:30px;}
+.page-title-bar p{margin-top:6px;}

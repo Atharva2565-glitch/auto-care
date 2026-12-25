@@ -1,77 +1,59 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/admin/admin.master" AutoEventWireup="true" CodeFile="manageadmin.aspx.cs" Inherits="admin_manageadmin" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
-    <style type="text/css">
-        .auto-style3 {
-            width: 60%;
-            border-style: solid;
-            border-width: 1px;
-        }
-        .auto-style4 {
-            color: #FFFFFF;
-            background-color: #19293E;
-        }
-    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-    <table align="center" cellpadding="4" cellspacing="1" class="auto-style3">
-        <tr>
-            <td colspan="2" style="font-weight: 700; font-size: x-large; text-align: center">Manage Admin</td>
-        </tr>
-        <tr>
-            <td>AdminID</td>
-            <td>
-                <asp:TextBox ID="txtid" runat="server" Width="250px"></asp:TextBox>
-            </td>
-        </tr>
-        <tr>
-            <td>Name</td>
-            <td>
-                <asp:TextBox ID="txtname" runat="server" Width="250px"></asp:TextBox>
-            </td>
-        </tr>
-        <tr>
-            <td>Password</td>
-            <td>
-                <asp:TextBox ID="txtpass" runat="server" Width="250px"></asp:TextBox>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="text-align: center">
-                <asp:Button ID="btnadd" runat="server" CssClass="auto-style4" OnClick="btnadd_Click" Text="Add new" Width="150px" />
-&nbsp;
-                <asp:Button ID="btnsave" runat="server" CssClass="auto-style4" OnClick="btnsave_Click" Text="Save" Width="150px" />
-&nbsp;
-                <asp:Button ID="btnupdate" runat="server" CssClass="auto-style4" OnClick="btnupdate_Click" Text="Update" Width="150px" />
-&nbsp;
-                <asp:Button ID="btndelete" runat="server" CssClass="auto-style4" OnClick="btndelete_Click" Text="Dalete" Width="150px" />
-&nbsp;
-                
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" CellPadding="4" DataKeyNames="Adminid" DataSourceID="SqlDataSource1" ForeColor="#333333" GridLines="None" OnSelectedIndexChanged="GridView1_SelectedIndexChanged">
-                    <AlternatingRowStyle BackColor="White" />
-                    <Columns>
-                        <asp:CommandField ShowSelectButton="True" />
-                        <asp:BoundField DataField="Adminid" HeaderText="Adminid" ReadOnly="True" SortExpression="Adminid" />
-                        <asp:BoundField DataField="Adminname" HeaderText="Adminname" SortExpression="Adminname" />
-                        <asp:BoundField DataField="Password" HeaderText="Password" SortExpression="Password" />
-                    </Columns>
-                    <FooterStyle BackColor="#990000" Font-Bold="True" ForeColor="White" />
-                    <HeaderStyle BackColor="#990000" Font-Bold="True" ForeColor="White" />
-                    <PagerStyle BackColor="#FFCC66" ForeColor="#333333" HorizontalAlign="Center" />
-                    <RowStyle BackColor="#FFFBD6" ForeColor="#333333" />
-                    <SelectedRowStyle BackColor="#FFCC66" Font-Bold="True" ForeColor="Navy" />
-                    <SortedAscendingCellStyle BackColor="#FDF5AC" />
-                    <SortedAscendingHeaderStyle BackColor="#4D0000" />
-                    <SortedDescendingCellStyle BackColor="#FCF6C0" />
-                    <SortedDescendingHeaderStyle BackColor="#820000" />
-                </asp:GridView>
-                <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" SelectCommand="SELECT * FROM [Admin]"></asp:SqlDataSource>
-            </td>
-        </tr>
-    </table>
+    <div class="ac-auth-wrap">
+        <div class="container">
+            <div class="ac-form-card">
+                <div class="ac-form-header">
+                    <h3>Manage Admin</h3>
+                    <p>Add, update or delete admin accounts.</p>
+                </div>
+                <div class="ac-form-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Admin ID</label>
+                            <asp:TextBox ID="txtid" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Name</label>
+                            <asp:TextBox ID="txtname" runat="server" CssClass="form-control" placeholder="Admin name"></asp:TextBox>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">Password</label>
+                            <asp:TextBox ID="txtpass" runat="server" CssClass="form-control" placeholder="Password"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap mt-4">
+                        <asp:Button ID="btnadd" runat="server" OnClick="btnadd_Click" Text="Add New" CssClass="btn btn-ac-primary" />
+                        <asp:Button ID="btnsave" runat="server" OnClick="btnsave_Click" Text="Save" CssClass="btn btn-ac-primary" />
+                        <asp:Button ID="btnupdate" runat="server" OnClick="btnupdate_Click" Text="Update" CssClass="btn btn-ac-outline" />
+                        <asp:Button ID="btndelete" runat="server" OnClick="btndelete_Click" Text="Delete" CssClass="btn btn-danger" />
+                    </div>
+                    <div class="ac-grid-wrap mt-4">
+                        <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" CellPadding="4" DataKeyNames="Adminid" DataSourceID="SqlDataSource1" ForeColor="#1f2d3d" GridLines="None" OnSelectedIndexChanged="GridView1_SelectedIndexChanged">
+                            <AlternatingRowStyle BackColor="White" />
+                            <Columns>
+                                <asp:CommandField ShowSelectButton="True" />
+                                <asp:BoundField DataField="Adminid" HeaderText="Admin ID" ReadOnly="True" SortExpression="Adminid" />
+                                <asp:BoundField DataField="Adminname" HeaderText="Admin Name" SortExpression="Adminname" />
+                                <asp:BoundField DataField="Password" HeaderText="Password" SortExpression="Password" />
+                            </Columns>
+                            <FooterStyle BackColor="#0f1f33" Font-Bold="True" ForeColor="White" />
+                            <HeaderStyle BackColor="#0f1f33" Font-Bold="True" ForeColor="White" />
+                            <PagerStyle BackColor="#e8eef4" ForeColor="#0f1f33" HorizontalAlign="Center" />
+                            <RowStyle BackColor="#f8fafc" ForeColor="#1f2d3d" />
+                            <SelectedRowStyle BackColor="#ffe1e6" Font-Bold="True" ForeColor="Navy" />
+                            <SortedAscendingCellStyle BackColor="#eef3f9" />
+                            <SortedAscendingHeaderStyle BackColor="#0f1f33" />
+                            <SortedDescendingCellStyle BackColor="#eef3f9" />
+                            <SortedDescendingHeaderStyle BackColor="#0f1f33" />
+                        </asp:GridView>
+                        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" SelectCommand="SELECT * FROM [Admin]"></asp:SqlDataSource>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </asp:Content>
-

@@ -6,8 +6,7 @@ Service centers manage their services and booking status. Admin manages
 centers/customers and views reports.
 
 > This is the **simple college version** — basic languages only, made to run
-> easily in Visual Studio labs and to explain in viva. (An advanced Next.js
-> rewrite is preserved on the `nextjs-version` branch — not needed for diploma.)
+> easily in Visual Studio labs and to explain in viva. Nothing else is included.
 
 ## Technology (all basic / syllabus-friendly)
 
@@ -71,6 +70,29 @@ Folders: `user/` (public + registration/logins), `customer/` (after login),
   booking/payment queries use **parameters** (`@Email`, `@Password`, …)
 - **GridView + SqlDataSource** for listings, **FileUpload** for center photos
 - **Crystal Reports** — data filled into a `DataSet`, report exported to PDF
+
+## Project Structure
+
+```
+Auto care/
+├── Default.aspx            → opens user/home.aspx
+├── Web.config              → connection string + settings (only place for DB/email config)
+├── App_Data/autocare.mdf   → SQL Server LocalDB database (included, no setup)
+├── Content/site.css        → shared frontend design (all pages)
+├── Scripts/                → Bootstrap JS
+├── images/                 → center photos, logo, QR code
+├── user/                   → public pages, registration, all logins
+├── customer/               → customer panel (services, cart flow, booking, payment, bill, feedback)
+├── service center/         → workshop panel (add services, process bookings)
+├── admin/                  → admin panel (dashboard, categories, manage admin)
+├── Report/                 → Crystal Reports (.rpt) pages
+├── App_Code/               → typed DataSet (DataSet.xsd)
+└── Documentation/          → PROJECT_REPORT.md + proposal/notes PDFs
+```
+
+**For submission:** see `Documentation/PROJECT_REPORT.md` (abstract, modules,
+database tables, testing, viva points). Attach screenshots from the running
+site (Home, Registration, Booking, Bill, Admin Dashboard, one PDF report).
 
 ## Notes
 
