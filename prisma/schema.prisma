@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Customers + Admins. Service centers live in their own table (like the original project).
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("CUSTOMER") // CUSTOMER | ADMIN
+  phone        String?
+  address      String?
+  city         String?
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+  feedbacks    Feedback[]
+  cartItems    CartItem[]
+}
+
+model ServiceCenter {
+  id           Int        @id @default(autoincrement())
+  name         String
+  ownerName    String
+  email        String     @unique
+  passwordHash String
+  phone        String
+  address      String
+  city         String     @default("Sangli")
+  timings      String     @default("Mon–Sat: 9 AM – 8 PM")
+  rating       Float      @default(4.5)
+  reviews      Int        @default(0)
+  description  String
+  color        String     @default("#123a5f")
+  createdAt    DateTime   @default(now())
+  services     Service[]
+  bookings     Booking[]
+  feedbacks    Feedback[]
+}
+
+model Service {
+  id          Int           @id @default(autoincrement())
+  name        String
+  category    String
+  description String
+  price       Int // rupees
+  durationMins Int          @default(60)
+  centerId    Int
+  center      ServiceCenter @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  cartItems   CartItem[]
+  items       BookingItem[]
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  serviceId Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, serviceId])
+}
+
+model Booking {
+  id            Int           @id @default(autoincrement())
+  customerId    Int
+  centerId      Int
+  status        String        @default("PENDING") // PENDING CONFIRMED IN_PROGRESS COMPLETED CANCELLED
+  date          String // YYYY-MM-DD
+  timeSlot      String
+  pickupAddress String
+  vehicleName   String
+  vehicleNumber String
+  notes         String?
+  subtotal      Int
+  discount      Int           @default(0)
+  gst           Int           @default(0)
+  total         Int
+  paymentMode   String        @default("COD") // COD | UPI | CARD (demo)
+  paymentStatus String        @default("PENDING") // PENDING | PAID
+  transactionId String?
+  createdAt     DateTime      @default(now())
+  customer      User          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  center        ServiceCenter @relation(fields: [centerId], references: [id], onDelete: Cascade)
+  items         BookingItem[]
+}
+
+model BookingItem {
+  id        Int     @id @default(autoincrement())
+  bookingId Int
+  serviceId Int?
+  name      String
+  category  String
+  price     Int
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+}
+
+model Feedback {
+  id           Int            @id @default(autoincrement())
+  customerId   Int?
+  customerName String
+  centerId     Int?
+  rating       Int
+  message      String
+  createdAt    DateTime       @default(now())
+  customer     User?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  center       ServiceCenter? @relation(fields: [centerId], references: [id], onDelete: Cascade)
+}
+
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  createdAt DateTime @default(now())
+}
