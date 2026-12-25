@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Auto Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark">AC</span> Auto Care</a>
+  <nav><a href="index.html">Home</a><a href="centers.html">Service Centers</a><a href="services.html">Services</a><a href="about.html">About / Contact</a><a href="cart.html">Cart (<span id="cartCount">0</span>)</a><a href="login.html" id="loginLink">Login</a><a href="register.html">Sign Up</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="card auth">
+    <h1 style="margin-top:0">Welcome back</h1>
+    <p style="color:var(--muted)">Demo login — or register a new account on this device.</p>
+    <form onsubmit="return doLogin(event)">
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="you@example.com">
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="••••••••">
+      <button class="btn" type="submit" style="width:100%;margin-top:20px">Login</button>
+    </form>
+    <p>New customer? <a href="register.html">Create an account</a></p>
+    <div class="demo-box">
+      <b>Demo accounts (click to fill):</b><br>
+      <a href="#" onclick="fill('admin@autocare.com','admin123');return false">Admin — admin@autocare.com</a><br>
+      <a href="#" onclick="fill('customer@demo.com','demo123');return false">Customer — customer@demo.com</a><br>
+      <a href="#" onclick="fill('babar@demo.com','demo123');return false">Service Center — babar@demo.com</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site"><div class="wrap"><b style="color:#fff">Auto Care</b> — Demo frontend only</div></footer>
+<script src="app.js"></script>
+<script>
+function fill(e, p) { document.getElementById("email").value = e; document.getElementById("password").value = p; }
+function doLogin(ev) {
+  ev.preventDefault();
+  var email = document.getElementById("email").value.trim().toLowerCase();
+  var pass = document.getElementById("password").value;
+  var demos = {
+    "admin@autocare.com": { name: "Admin", password: "admin123" },
+    "customer@demo.com": { name: "Demo Customer", password: "demo123" },
+    "babar@demo.com": { name: "Babar Service", password: "demo123" }
+  };
+  var acc = demos[email];
+  if (!acc) {
+    var users = JSON.parse(localStorage.getItem("ac_users") || "[]");
+    acc = users.filter(function (u) { return u.email === email && u.password === pass; })[0];
+  }
+  if (acc && acc.password === pass) {
+    localStorage.setItem("ac_user", JSON.stringify({ name: acc.name, email: email }));
+    alert("Logged in successfully! Welcome, " + acc.name);
+    window.location.href = "centers.html";
+  } else {
+    alert("Login failed — check demo accounts below or register first.");
+  }
+  return false;
+}
+</script>
+</body>
+</html>

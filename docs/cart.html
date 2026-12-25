@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — Auto Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark">AC</span> Auto Care</a>
+  <nav><a href="index.html">Home</a><a href="centers.html">Service Centers</a><a href="services.html">Services</a><a href="about.html">About / Contact</a><a href="cart.html">Cart (<span id="cartCount">0</span>)</a><a href="login.html" id="loginLink">Login</a><a href="register.html">Sign Up</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="section" style="padding-bottom:10px"><h1>My Cart</h1></div>
+  <div id="cartArea" style="margin-bottom:40px"></div>
+</div>
+
+<footer class="site"><div class="wrap"><b style="color:#fff">Auto Care</b></div></footer>
+<script src="app.js"></script>
+<script>
+function renderCart() {
+  var cart = getCart();
+  var area = document.getElementById("cartArea");
+  if (!cart.length) {
+    area.innerHTML = '<div class="card"><p>Your cart is empty.</p><a class="btn" href="services.html">Browse Services</a></div>';
+    return;
+  }
+  var html = '<div class="card"><table><tr><th>Service</th><th>Center</th><th>Price</th><th></th></tr>';
+  var total = 0;
+  cart.forEach(function (id) {
+    var s = SERVICES.filter(function (x) { return x.id === id; })[0];
+    if (!s) return;
+    total += s.price;
+    html += '<tr><td>' + s.name + '<br><small>' + s.category + '</small></td><td>' + centerName(s.centerId) + '</td><td>' + money(s.price) + '</td>' +
+      '<td><button class="btn sm secondary" onclick="removeFromCart(' + s.id + ')">Remove</button></td></tr>';
+  });
+  html += '<tr><td colspan="2"><b>Subtotal</b></td><td><b>' + money(total) + '</b></td><td><a class="btn sm" href="booking.html">Checkout</a></td></tr></table></div>';
+  area.innerHTML = html;
+}
+renderCart();
+</script>
+</body>
+</html>

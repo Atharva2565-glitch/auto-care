@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Centers — Auto Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark">AC</span> Auto Care</a>
+  <nav><a href="index.html">Home</a><a href="centers.html">Service Centers</a><a href="services.html">Services</a><a href="about.html">About / Contact</a><a href="cart.html">Cart (<span id="cartCount">0</span>)</a><a href="login.html" id="loginLink">Login</a><a href="register.html">Sign Up</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="section" style="padding-bottom:10px">
+    <h1>Service Centers</h1>
+    <p class="sub">Trusted workshops in Sangli, Miraj and nearby areas.</p>
+  </div>
+  <div class="searchbar">
+    <input id="q" placeholder="Search by name, area…" oninput="render()">
+    <select id="city" onchange="render()">
+      <option value="">All cities</option><option>Sangli</option><option>Miraj</option><option>Kupwad</option><option>Islampur</option><option>Tasgaon</option>
+    </select>
+  </div>
+  <div class="grid" id="list" style="margin-bottom:40px"></div>
+</div>
+
+<footer class="site"><div class="wrap"><b style="color:#fff">Auto Care</b> — Sangli · Miraj · Kupwad · Islampur · Tasgaon</div></footer>
+
+<script src="app.js"></script>
+<script>
+function render() {
+  var q = document.getElementById("q").value.toLowerCase();
+  var city = document.getElementById("city").value;
+  var html = "";
+  CENTERS.forEach(function (c) {
+    if (city && c.city !== city) return;
+    if (q && (c.name + c.address + c.desc).toLowerCase().indexOf(q) === -1) return;
+    var count = SERVICES.filter(function (s) { return s.centerId === c.id; }).length;
+    html += '<div class="card"><h3>' + c.name + '</h3><p>' + c.desc + '</p>' +
+      '<p><span class="pill rating">★ ' + c.rating + ' (' + c.reviews + ' reviews)</span> <span class="pill">' + c.city + '</span> <span class="pill">' + count + ' services</span></p>' +
+      '<p>📍 ' + c.address + '<br>📞 ' + c.phone + ' · Mon–Sat 9 AM–8 PM</p>' +
+      '<a class="btn sm" href="booking.html?center=' + c.id + '">View &amp; Book</a></div>';
+  });
+  document.getElementById("list").innerHTML = html || '<div class="card"><p>No centers found. Try another search.</p></div>';
+}
+render();
+</script>
+</body>
+</html>

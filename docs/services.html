@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Auto Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark">AC</span> Auto Care</a>
+  <nav><a href="index.html">Home</a><a href="centers.html">Service Centers</a><a href="services.html">Services</a><a href="about.html">About / Contact</a><a href="cart.html">Cart (<span id="cartCount">0</span>)</a><a href="login.html" id="loginLink">Login</a><a href="register.html">Sign Up</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="section" style="padding-bottom:10px">
+    <h1>All Services</h1>
+    <p class="sub">Compare prices across verified Sangli–Miraj centers.</p>
+  </div>
+  <div class="searchbar">
+    <input id="q" placeholder="Search services…" oninput="render()">
+    <select id="cat" onchange="render()">
+      <option value="">All categories</option>
+      <option>General Service</option><option>Car Wash &amp; Detailing</option><option>Engine &amp; Diagnostics</option>
+      <option>Denting &amp; Painting</option><option>Brake &amp; Safety</option><option>AC Service</option><option>Alignment &amp; Balancing</option>
+    </select>
+  </div>
+  <div class="grid" id="list" style="margin-bottom:40px"></div>
+</div>
+
+<footer class="site"><div class="wrap"><b style="color:#fff">Auto Care</b> — Sangli · Miraj</div></footer>
+
+<script src="app.js"></script>
+<script>
+function render() {
+  var q = document.getElementById("q").value.toLowerCase();
+  var cat = document.getElementById("cat").value;
+  var html = "";
+  SERVICES.forEach(function (s) {
+    if (cat && s.category !== cat) return;
+    if (q && (s.name + s.desc).toLowerCase().indexOf(q) === -1) return;
+    html += '<div class="card"><span class="pill">' + s.category + '</span><h3>' + s.name + '</h3><p>' + s.desc + '</p>' +
+      '<p><span class="price">' + money(s.price) + '</span> · ' + s.mins + ' mins</p>' +
+      '<p>at <a href="centers.html">' + centerName(s.centerId) + '</a></p>' +
+      '<a class="btn sm" href="booking.html?center=' + s.centerId + '&service=' + s.id + '">Book Now</a> ' +
+      '<button class="btn sm secondary" onclick="addToCart(' + s.id + ')">Add to Cart</button></div>';
+  });
+  document.getElementById("list").innerHTML = html || '<div class="card"><p>No services found.</p></div>';
+}
+// support ?cat= from home page cards
+var params = new URLSearchParams(window.location.search);
+if (params.get("cat")) document.getElementById("cat").value = params.get("cat");
+render();
+</script>
+</body>
+</html>
