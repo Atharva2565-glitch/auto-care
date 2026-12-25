@@ -1,0 +1,104 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="admin.master.cs" Inherits="admin_admin" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Care - Admin</title>
+    <link rel="stylesheet" type="text/css" href="../Content/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="../Content/site.css" />
+    <script type="text/javascript" src="../Scripts/bootstrap.bundle.min.js"></script>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Top Bar -->
+        <div class="ac-topbar">
+            <div class="container-fluid px-4">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-3 col-md-4 col-6 ac-brand">
+                        <a href="home.aspx">
+                            <asp:Image ID="Image1" runat="server" ImageUrl="~/images/Auto care logo.jpeg" AlternateText="Auto Care" CssClass="img-fluid" />
+                        </a>
+                    </div>
+                    <div class="col-lg-5 col-md-4 d-none d-md-block">
+                        <div class="ac-search d-flex justify-content-center">
+                            <div class="input-group" style="max-width:420px;">
+                                <asp:TextBox ID="TextBox1" runat="server" CssClass="form-control" placeholder="Search..."></asp:TextBox>
+                                <span class="input-group-text bg-white p-0" style="border-radius:0 999px 999px 0; overflow:hidden;">
+                                    <asp:ImageButton ID="ImageButton1" runat="server" ImageUrl="~/images/icons8-google-web-search-24.png" AlternateText="Search" style="height:40px; width:44px; padding:8px; border:0; background:transparent;" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-6 text-end ac-userlinks">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <span class="welcome">Welcome, <asp:Label ID="Label1" runat="server" Text="Admin"></asp:Label></span>
+                            <asp:ImageButton ID="ImageButton2" runat="server" Height="30px" ImageUrl="~/images/icons8-logout-32.png" OnClick="ImageButton2_Click" PostBackUrl="~/admin/Adminlogin.aspx" AlternateText="Logout" ToolTip="Logout" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="ac-navbar">
+            <div class="container-fluid px-0">
+                <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" RenderingMode="Table" CssClass="ac-menu" Width="100%" IncludeStyleBlock="false" StaticDisplayLevels="1">
+                    <Items>
+                        <asp:MenuItem Text="Dashboard" Value="Home" NavigateUrl="~/admin/home.aspx"></asp:MenuItem>
+                        <asp:MenuItem Text="Manage Admin" Value="ManageAdmin" NavigateUrl="~/admin/manageadmin.aspx"></asp:MenuItem>
+                        <asp:MenuItem Text="Categories" Value="Categories" NavigateUrl="~/admin/categoryspx.aspx"></asp:MenuItem>
+                        <asp:MenuItem Text="About Us" Value="AboutUs" NavigateUrl="~/admin/aboutus.aspx"></asp:MenuItem>
+                        <asp:MenuItem Text="Contact Us" Value="ContactUs" NavigateUrl="~/admin/contactus.aspx"></asp:MenuItem>
+                    </Items>
+                </asp:Menu>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="ac-main">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Footer -->
+        <footer class="ac-footer">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <h5>Auto Care</h5>
+                        <p style="color:#c7d6e6; line-height:1.8; margin-bottom:14px;">Admin panel for managing service centers, categories, users, and platform operations.</p>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <h5>Quick Links</h5>
+                        <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/admin/home.aspx">Dashboard</asp:HyperLink>
+                        <asp:HyperLink ID="HyperLink2" runat="server" NavigateUrl="~/admin/manageadmin.aspx">Manage Admin</asp:HyperLink>
+                        <asp:HyperLink ID="HyperLink3" runat="server" NavigateUrl="~/admin/categoryspx.aspx">Categories</asp:HyperLink>
+                        <asp:HyperLink ID="HyperLink4" runat="server" NavigateUrl="~/admin/aboutus.aspx">About Us</asp:HyperLink>
+                        <asp:HyperLink ID="HyperLink5" runat="server" NavigateUrl="~/admin/contactus.aspx">Contact Us</asp:HyperLink>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5>Contact Us</h5>
+                        <div class="contact-line">Vishrambag, Sangli</div>
+                        <div class="contact-line">Taluka: Miraj</div>
+                        <div class="contact-line">District: Sangli, Maharashtra</div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5>Find Us</h5>
+                        <div class="map-wrap">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.2799318768407!2d74.57540259999999!3d16.862041400000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc11926a4c0fced%3A0x7cdf205e0ed11e1!2sCOMPCARE%20IT%20SOLUTION!5e0!3m2!1sen!2sin!4v1784006975716!5m2!1sen!2sin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="ac-footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span>&copy; 2026 Auto Care. All rights reserved.</span>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

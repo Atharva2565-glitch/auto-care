@@ -1,8 +1,7 @@
-node_modules/
-.next/
-.env
-.env.local
-*.db
-*.db-journal
-prisma/dev.db*
-.DS_Store
+# Visual Studio / IIS Express
+.vs/
+*.suo
+*.user
+Bin/
+packages/
+PrecompiledWeb/
