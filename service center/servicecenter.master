@@ -23,17 +23,7 @@
                             <asp:Image ID="Image1" runat="server" ImageUrl="~/images/Auto care logo.jpeg" AlternateText="Auto Care" CssClass="img-fluid" />
                         </a>
                     </div>
-                    <div class="col-lg-5 col-md-4 d-none d-md-block">
-                        <div class="ac-search d-flex justify-content-center">
-                            <div class="input-group" style="max-width:420px;">
-                                <asp:TextBox ID="TextBox1" runat="server" CssClass="form-control" placeholder="Search..."></asp:TextBox>
-                                <span class="input-group-text bg-white p-0" style="border-radius:0 999px 999px 0; overflow:hidden;">
-                                    <asp:ImageButton ID="ImageButton1" runat="server" ImageUrl="~/images/icons8-google-web-search-24.png" AlternateText="Search" style="height:40px; width:44px; padding:8px; border:0; background:transparent;" />
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-6 text-end ac-userlinks">
+                    <div class="col-lg-9 col-md-8 col-6 text-end ac-userlinks">
                         <span class="d-inline-flex align-items-center gap-2">
                             <span class="welcome">Welcome, <asp:Label ID="Label1" runat="server" Text="Service Center"></asp:Label></span>
                             <asp:ImageButton ID="ImageButton2" runat="server" Height="30px" ImageUrl="~/images/icons8-logout-32.png" PostBackUrl="~/user/servicelogin.aspx" AlternateText="Logout" ToolTip="Logout" />

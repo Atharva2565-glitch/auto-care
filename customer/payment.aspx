@@ -29,7 +29,7 @@
                             </div>
 
                             <hr class="my-4" />
-                            <h5 style="color:var(--ac-navy); font-weight:700;">Billing Details</h5>
+                            <h5 style="color:var(--ac-navy); font-weight:700;">Payment Summary</h5>
                             <div class="table-responsive mt-3">
                                 <table class="table table-bordered align-middle mb-0">
                                     <tr>
@@ -71,7 +71,7 @@
                                 <div class="form-check mb-3">
                                     <asp:RadioButton ID="rdcard" runat="server" OnCheckedChanged="rdcard_CheckedChanged" Text="Card" GroupName="a" />
                                 </div>
-                                <asp:Image ID="Image2" runat="server" ImageUrl="~/images/QR code.jpeg" Width="150px" CssClass="img-thumbnail" />
+                                <asp:Image ID="Image2" runat="server" ImageUrl="~/images/QR code.jpeg" Width="150px" CssClass="img-thumbnail" Visible="False" />
                                 <p class="mt-2" style="color:var(--ac-muted); font-size:14px;">Scan the QR code above for UPI payment (demo).</p>
                             </div>
 

@@ -48,10 +48,8 @@ public partial class customer_payment : System.Web.UI.Page
         lblship.Text = ship.ToString("0.00");
         lblnet.Text = (taxable + gstamt + ship).ToString("0.00");
 
-        if (!IsPostBack)
-        {
-            Image2.Visible = false;
-        }
+        // QR scanner stays hidden on every load; only rdUPI_CheckedChanged shows it for UPI.
+        Image2.Visible = false;
     }
 
     // Simple payment for diploma project: COD / UPI / Card (demo) — record + confirm.
@@ -95,6 +93,7 @@ public partial class customer_payment : System.Web.UI.Page
         cmd.ExecuteNonQuery();
         cn.Close();
 
+        Session["paidbook"] = lblpayid.Text;
         Response.Redirect("~/customer/success.aspx");
     }
 
