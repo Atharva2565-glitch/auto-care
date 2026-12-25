@@ -37,9 +37,12 @@ npm run db:seed                  # load demo centers, services, users
 npm run dev                      # http://localhost:3000
 ```
 
-> The committed `.env.example` defaults to SQLite (`file:./dev.db`) for local use.
-> Prisma reads `.env` (Next.js also reads it). Set a long random `SESSION_SECRET`
-> in `.env` before deploying. `.env` is git-ignored — never commit real secrets.
+> The schema now targets **PostgreSQL** (Neon free tier). Put your Neon connection
+> string in `.env` as `DATABASE_URL` (see `.env.example`). Prisma reads `.env`
+> (Next.js also reads it). Set a long random `SESSION_SECRET` too.
+> `.env` is git-ignored — never commit real secrets.
+> (For offline SQLite dev, temporarily change `provider` to `"sqlite"` in
+> `prisma/schema.prisma` and use `DATABASE_URL="file:./dev.db"`.)
 
 Production build check: `npm run build`
 
@@ -59,7 +62,7 @@ Production build check: `npm run build`
 4. Set environment variables:
    - `DATABASE_URL` = your Neon Postgres URL (`postgresql://…?sslmode=require`)
    - `SESSION_SECRET` = a long random string
-5. In `prisma/schema.prisma`, change the datasource provider from `sqlite` to `postgresql`, commit, then run `npx prisma db push` + `node prisma/seed.js` **once** against the production URL (from your machine with that `DATABASE_URL` set), or add a Vercel build step. Then redeploy.
+5. The schema already targets `postgresql`. Run `npx prisma db push` + `node prisma/seed.js` **once** against the production URL (from your machine with that direct `DATABASE_URL` set — use the non-pooled URL for this, pooled URL for the app), then redeploy.
 
 ## Project structure
 
