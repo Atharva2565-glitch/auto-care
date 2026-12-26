@@ -36,19 +36,15 @@
 
         <!-- Navigation -->
         <nav class="ac-navbar">
-            <div class="container-fluid px-0">
-                <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" RenderingMode="Table" CssClass="ac-menu" Width="100%" IncludeStyleBlock="false" StaticDisplayLevels="1">
-                    <Items>
-                        <asp:MenuItem Text="Home" Value="Home" NavigateUrl="~/customer/home.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Edit Profile" Value="EditProfile" NavigateUrl="~/customer/editprofile.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Search Services" Value="SearchServices" NavigateUrl="~/customer/searchservices.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Book Service" Value="BookService" NavigateUrl="~/customer/booking.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="My Bill" Value="MyBill" NavigateUrl="~/customer/mybill.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Feedback" Value="Feedback" NavigateUrl="~/customer/feedback.aspx"></asp:MenuItem>
-                    </Items>
-                </asp:Menu>
-            </div>
-        </nav>
+        <div class="ac-menu-bar">
+            <a href="home.aspx">Home</a>
+            <a href="editprofile.aspx">Edit Profile</a>
+            <a href="searchservices.aspx">Search Services</a>
+            <a href="booking.aspx">Book Service</a>
+            <a href="mybill.aspx">My Bill</a>
+            <a href="feedback.aspx">Feedback</a>
+        </div>
+    </nav>
 
         <!-- Main Content -->
         <div class="ac-main">

@@ -35,17 +35,13 @@
 
         <!-- Navigation -->
         <nav class="ac-navbar">
-            <div class="container-fluid px-0">
-                <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" RenderingMode="Table" CssClass="ac-menu" Width="100%" IncludeStyleBlock="false" StaticDisplayLevels="1">
-                    <Items>
-                        <asp:MenuItem Text="Home" Value="Home" NavigateUrl="~/service center/home.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Add Services" Value="AddServices" NavigateUrl="~/service center/addservices.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Process Booking" Value="ProcessBooking" NavigateUrl="~/service center/processbooking.aspx"></asp:MenuItem>
-                        <asp:MenuItem Text="Contact Us" Value="ContactUs" NavigateUrl="~/service center/contactus.aspx"></asp:MenuItem>
-                    </Items>
-                </asp:Menu>
-            </div>
-        </nav>
+        <div class="ac-menu-bar">
+            <a href="home.aspx">Home</a>
+            <a href="addservices.aspx">Add Services</a>
+            <a href="processbooking.aspx">Process Booking</a>
+            <a href="contactus.aspx">Contact Us</a>
+        </div>
+    </nav>
 
         <!-- Main Content -->
         <div class="ac-main">

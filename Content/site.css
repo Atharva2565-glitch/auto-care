@@ -293,3 +293,9 @@ body{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);}
 .ac-menu a{color:#fff !important; font-size:15px; font-weight:700;}
 .ac-brand img{height:54px !important; width:auto !important; max-width:240px;}
 .ac-topbar{padding:10px 0;}
+
+/* ===== Design v4: plain HTML menu links (replaces ASP.NET Menu control) ===== */
+.ac-menu-bar{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:8px 12px; max-width:1320px; margin:0 auto;}
+.ac-menu-bar a{color:#fff !important; text-decoration:none; font-weight:700; font-size:15px; padding:10px 20px; border-radius:999px; transition:background .2s ease;}
+.ac-menu-bar a:hover{background:var(--ac-red);}
+.ac-brand img{height:72px !important;}
