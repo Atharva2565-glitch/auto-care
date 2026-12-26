@@ -5,3 +5,8 @@
 Bin/
 packages/
 PrecompiledWeb/
+
+obj/
+*.vbproj
+*.slnx
+App_Data/*.ldf
