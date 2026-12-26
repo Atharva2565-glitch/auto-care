@@ -10,6 +10,7 @@ public partial class customer_payment : System.Web.UI.Page
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/login.aspx");
         // Payment ID: reuse the booking (pickupid) when available, else next Payment id.
         if (Session["pickupid"] != null)
         {

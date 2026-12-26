@@ -14,6 +14,7 @@ public partial class service_center_processbooking : System.Web.UI.Page
     SqlCommand cmd = new SqlCommand();
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/servicelogin.aspx");
 
     }
 

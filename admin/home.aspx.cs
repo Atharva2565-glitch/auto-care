@@ -13,6 +13,7 @@ public partial class admin_home : System.Web.UI.Page
     SqlCommand cmd = new SqlCommand();
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["admin"] == null) Response.Redirect("~/admin/Adminlogin.aspx");
         cn.Open();
         cmd.CommandText = "select count(Custid) from Customer";
         cmd.Connection = cn;

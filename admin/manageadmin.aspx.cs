@@ -15,6 +15,7 @@ public partial class admin_manageadmin : System.Web.UI.Page
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["admin"] == null) Response.Redirect("~/admin/Adminlogin.aspx");
 
     }
     protected void clear()

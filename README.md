@@ -1,11 +1,11 @@
-# Auto Care — Diploma Project (ASP.NET Web Forms)
+﻿# Auto Care â€” Diploma Project (ASP.NET Web Forms)
 
 Vehicle service booking website for Sangli / Miraj. Customers can find service
 centers, add services to cart, book a pickup, and pay (COD / UPI / Card-demo).
 Service centers manage their services and booking status. Admin manages
 centers/customers and views reports.
 
-> This is the **simple college version** — basic languages only, made to run
+> This is the **simple college version** â€” basic languages only, made to run
 > easily in Visual Studio labs and to explain in viva. Nothing else is included.
 
 ## Technology (all basic / syllabus-friendly)
@@ -14,36 +14,35 @@ centers/customers and views reports.
 |---|---|
 | Frontend | ASP.NET Web Forms (.aspx), HTML, Bootstrap 5, CSS |
 | Backend | C# (.aspx.cs code-behind), ADO.NET (`SqlConnection`, `SqlCommand`) |
-| Database | SQL Server LocalDB — database file included: `App_Data/autocare.mdf` |
-| Reports | Crystal Reports (.rpt files in `Report/` folder) |
+| Database | SQL Server LocalDB â€” database file included: `App_Data/autocare.mdf` |
+| Reports | Printable GridView reports (`Report/` folder) |
 | Uploads | `FileUpload` control (service-center images in `images/`) |
 
-No React, no Node, no cloud database — everything runs on one college PC.
+No React, no Node, no cloud database â€” everything runs on one college PC.
 
 ## How to run (Visual Studio)
 
 1. Install **Visual Studio** (Community, free) with **ASP.NET and web development**
    workload. LocalDB comes with it.
-2. Open this folder: **File → Open → Folder**, select the `auto-care` folder
+2. Open this folder: **File â†’ Open â†’ Folder**, select the `auto-care` folder
    (or open `Auto care.sln`).
 3. Press **F5**. IIS Express starts and the site opens at `Default.aspx`,
    which goes to `user/home.aspx`.
-4. Database needs **no setup** — `Web.config` already points to
+4. Database needs **no setup** â€” `Web.config` already points to
    `App_Data\autocare.mdf` via `|DataDirectory|`, so the project runs from
-   any folder/path (earlier versions had a fixed `D:\...` path — fixed).
+   any folder/path (earlier versions had a fixed `D:\...` path â€” fixed).
 
-> Crystal Reports viewer needs the free **Crystal Reports runtime for .NET**
-> installed on that PC; without it only the `Report/` pages fail, the main
-> site still runs.
+> Report pages are simple printable GridViews - open a report and click
+> **Print Report** to save/print. No extra runtime needed.
 
 ## Flow of the project
 
 ```
-Guest (user/)  →  browse centers/services  →  Register / Login
-Customer       →  Search services → Add to Cart → Booking (pickup request)
-               →  Payment  →  Bill (mybill.aspx)  →  Feedback
-Service Center →  Add Services  →  Process Booking (update status)
-Admin          →  Dashboard counts, Manage Admin, Categories, Reports (PDF)
+Guest (user/)  â†’  browse centers/services  â†’  Register / Login
+Customer       â†’  Search services â†’ Add to Cart â†’ Booking (pickup request)
+               â†’  Payment  â†’  Bill (mybill.aspx)  â†’  Feedback
+Service Center â†’  Add Services  â†’  Process Booking (update status)
+Admin          â†’  Dashboard counts, Manage Admin, Categories, Reports (PDF)
 ```
 
 Folders: `user/` (public + registration/logins), `customer/` (after login),
@@ -51,43 +50,43 @@ Folders: `user/` (public + registration/logins), `customer/` (after login),
 
 ## Demo flow for viva
 
-1. **Register** a new customer (`user/registration.aspx`) — new accounts are
+1. **Register** a new customer (`user/registration.aspx`) â€” new accounts are
    created in the included database, so no fixed demo password is needed.
-2. Login → **Search Services** → **Add to Cart** → **Book Service**
-   (date/time slot auto-filled, vehicle + pickup address) → **Payment**
+2. Login â†’ **Search Services** â†’ **Add to Cart** â†’ **Book Service**
+   (date/time slot auto-filled, vehicle + pickup address) â†’ **Payment**
    (COD, UPI with QR image, or Card-demo; GST 18% + Discount 5% + 2% charges
-   calculated on the bill) → **My Bill**.
-3. Login as a service center (`user/servicelogin.aspx`) → **Process Booking**
-   → change status (In Process / Completed). Status email is optional
+   calculated on the bill) â†’ **My Bill**.
+3. Login as a service center (`user/servicelogin.aspx`) â†’ **Process Booking**
+   â†’ change status (In Process / Completed). Status email is optional
    (see below).
-4. Login as admin → dashboard counts + **Report/** pages export PDF bills.
+4. Login as admin â†’ dashboard counts + **Report/** pages export PDF bills.
 
 ## Good viva points in this code
 
-- **Master Pages** — one layout per role (`user.master`, `customer.master`, …)
-- **Session** — login email/name stored in `Session` and reused on booking/bill pages
-- **ADO.NET** — connection string kept only in `Web.config`; login/registration/
-  booking/payment queries use **parameters** (`@Email`, `@Password`, …)
+- **Master Pages** â€” one layout per role (`user.master`, `customer.master`, â€¦)
+- **Session** â€” login email/name stored in `Session` and reused on booking/bill pages
+- **ADO.NET** â€” connection string kept only in `Web.config`; login/registration/
+  booking/payment queries use **parameters** (`@Email`, `@Password`, â€¦)
 - **GridView + SqlDataSource** for listings, **FileUpload** for center photos
-- **Crystal Reports** — data filled into a `DataSet`, report exported to PDF
+- **Reports** - data filled into a `DataTable`, bound to GridView and printed
 
 ## Project Structure
 
 ```
 Auto care/
-├── Default.aspx            → opens user/home.aspx
-├── Web.config              → connection string + settings (only place for DB/email config)
-├── App_Data/autocare.mdf   → SQL Server LocalDB database (included, no setup)
-├── Content/site.css        → shared frontend design (all pages)
-├── Scripts/                → Bootstrap JS
-├── images/                 → center photos, logo, QR code
-├── user/                   → public pages, registration, all logins
-├── customer/               → customer panel (services, cart flow, booking, payment, bill, feedback)
-├── service center/         → workshop panel (add services, process bookings)
-├── admin/                  → admin panel (dashboard, categories, manage admin)
-├── Report/                 → Crystal Reports (.rpt) pages
-├── App_Code/               → typed DataSet (DataSet.xsd)
-└── Documentation/          → PROJECT_REPORT.md + proposal/notes PDFs
+â”œâ”€â”€ Default.aspx            â†’ opens user/home.aspx
+â”œâ”€â”€ Web.config              â†’ connection string + settings (only place for DB/email config)
+â”œâ”€â”€ App_Data/autocare.mdf   â†’ SQL Server LocalDB database (included, no setup)
+â”œâ”€â”€ Content/site.css        â†’ shared frontend design (all pages)
+â”œâ”€â”€ Scripts/                â†’ Bootstrap JS
+â”œâ”€â”€ images/                 â†’ center photos, logo, QR code
+â”œâ”€â”€ user/                   â†’ public pages, registration, all logins
+â”œâ”€â”€ customer/               â†’ customer panel (services, cart flow, booking, payment, bill, feedback)
+â”œâ”€â”€ service center/         â†’ workshop panel (add services, process bookings)
+â”œâ”€â”€ admin/                  â†’ admin panel (dashboard, categories, manage admin)
+â”œâ”€â”€ Report/                 â†’ Printable GridView report pages
+â”œâ”€â”€ App_Code/               â†’ typed DataSet (DataSet.xsd)
+â””â”€â”€ Documentation/          â†’ PROJECT_REPORT.md + proposal/notes PDFs
 ```
 
 **For submission:** see `Documentation/PROJECT_REPORT.md` (abstract, modules,
@@ -100,7 +99,7 @@ site (Home, Registration, Booking, Bill, Admin Dashboard, one PDF report).
   explanation, same as the original project).
 - **Email (optional):** `service center/processbooking.aspx` can email booking
   status if you set a real Gmail address + App Password in `Web.config`
-  (`smtpUsername` / `smtpPassword`). Left as `CHANGE_ME` by default — the
+  (`smtpUsername` / `smtpPassword`). Left as `CHANGE_ME` by default â€” the
   status update works without it.
 - **Payment:** COD/UPI/Card buttons only record the payment in the `Payment`
-  table (demo). No real gateway/key is included — kept basic on purpose.
+  table (demo). No real gateway/key is included â€” kept basic on purpose.

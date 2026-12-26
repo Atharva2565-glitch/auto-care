@@ -1,14 +1,14 @@
-# AUTO CARE — Vehicle Service Booking System
+﻿# AUTO CARE â€” Vehicle Service Booking System
 ## Project Report (for submission / viva)
 
 > Fill the placeholders in brackets before printing/submitting.
 
-- **Project Title:** Auto Care — Vehicle Service Management System
+- **Project Title:** Auto Care â€” Vehicle Service Management System
 - **Submitted by:** [Student Name], Roll No. [____]
 - **Class / Course:** [Diploma in Computer / Information Technology]
 - **Institute:** [College Name]
 - **Guide:** [Guide Teacher Name]
-- **Academic Year:** [2025–26]
+- **Academic Year:** [2025â€“26]
 
 ---
 
@@ -37,7 +37,7 @@ services and prices on one website, allowing online booking with pickup.
 ## 4. Scope
 - **In scope:** public browsing, customer registration/login, cart, booking
   with pickup date/time, demo payment, bill, feedback, center panel,
-  admin panel, Crystal Reports.
+  admin panel and printable reports.
 - **Out of scope:** real payment-gateway charges, live GPS tracking,
   mobile app, SMS notifications.
 
@@ -50,15 +50,15 @@ services and prices on one website, allowing online booking with pickup.
 | Admin | Manages admins/categories, views dashboard counts and reports |
 
 ## 6. Modules
-1. **User module (`user/`)** — home, about, contact, service-center list,
+1. **User module (`user/`)** â€” home, about, contact, service-center list,
    customer registration/login, service-center registration/login, combined login.
-2. **Customer module (`customer/`)** — dashboard pages: search services,
+2. **Customer module (`customer/`)** â€” dashboard pages: search services,
    services + add-to-cart, booking (pickup request), payment, bill,
    edit profile, feedback, cancel booking.
-3. **Service Center module (`service center/`)** — add/update/delete services,
+3. **Service Center module (`service center/`)** â€” add/update/delete services,
    process bookings (status update; optional status email).
-4. **Admin module (`admin/`)** — dashboard counts, manage admin, manage category.
-5. **Report module (`Report/`)** — Crystal Reports (PDF) for booking, customer,
+4. **Admin module (`admin/`)** â€” dashboard counts, manage admin, manage category.
+5. **Report module (`Report/`)** â€” Printable GridView reports for booking, customer,
    payment, service, service-center, feedback, enquiry, registration and
    date/city-wise pickup requests.
 
@@ -67,26 +67,26 @@ services and prices on one website, allowing online booking with pickup.
 |---|---|
 | Presentation | ASP.NET Web Forms (.aspx), HTML, Bootstrap 5, CSS (`Content/site.css`) |
 | Business logic | C# code-behind (`.aspx.cs`) |
-| Data access | ADO.NET — `SqlConnection`/`SqlCommand`/`SqlDataAdapter`, parameterized queries, `GridView` + `SqlDataSource` |
+| Data access | ADO.NET â€” `SqlConnection`/`SqlCommand`/`SqlDataAdapter`, parameterized queries, `GridView` + `SqlDataSource` |
 | Database | SQL Server LocalDB (`App_Data/autocare.mdf`, included) |
-| Reports | Crystal Reports (.rpt) exported to PDF |
+| Reports | Printable GridView reports (Print button) |
 | IDE / Server | Visual Studio + IIS Express |
 
 ## 8. System Design (simple flow)
 ```
-Guest → Register/Login (Customer) → Search Services → Add to Cart
-      → Booking (pickuprequest + pickupreqdetails) → Payment
-      → Bill (mybill) → Feedback
+Guest â†’ Register/Login (Customer) â†’ Search Services â†’ Add to Cart
+      â†’ Booking (pickuprequest + pickupreqdetails) â†’ Payment
+      â†’ Bill (mybill) â†’ Feedback
 
-Service Center panel → Add Services → Process Booking (status update)
-Admin panel          → Dashboard / Manage Category / Reports (PDF)
+Service Center panel â†’ Add Services â†’ Process Booking (status update)
+Admin panel          â†’ Dashboard / Manage Category / Reports (PDF)
 ```
 Session handling: after login the user's email/name is stored in
 `Session[...]`, which booking, cart and bill pages reuse.
-Billing: Price → Discount 5% → GST 18% → Service charge 2% → Net Amount.
+Billing: Price â†’ Discount 5% â†’ GST 18% â†’ Service charge 2% â†’ Net Amount.
 
 ## 9. Database Design (tables used in `autocare.mdf`)
-Verify exact columns in Visual Studio → Server Explorer → autocare.mdf.
+Verify exact columns in Visual Studio â†’ Server Explorer â†’ autocare.mdf.
 
 | Table | Purpose |
 |---|---|
@@ -104,13 +104,13 @@ Verify exact columns in Visual Studio → Server Explorer → autocare.mdf.
 
 ## 10. Implementation Highlights (viva points)
 - One **Master Page per role** (`user.master`, `customer.master`,
-  `servicecenter.master`, `admin.master`) — same header/footer everywhere.
-- **Connection string only in `Web.config`** — all pages create the
+  `servicecenter.master`, `admin.master`) â€” same header/footer everywhere.
+- **Connection string only in `Web.config`** â€” all pages create the
   connection from `ConfigurationManager.ConnectionStrings`.
 - **Parameterized queries** on login/registration/booking/payment pages.
 - **Session-based cart** and booking flow; `SqlDataSource` + `GridView`/`DataList` for listings.
 - **FileUpload** for service-center/category images.
-- **Crystal Reports**: data filled into a `DataSet`, report bound and
+- **Reports**: data filled into a `DataTable`, bound to GridView and printed
   exported with `ExportToHttpResponse(... PortableDocFormat ...)`.
 
 ## 11. Testing
@@ -122,9 +122,9 @@ Verify exact columns in Visual Studio → Server Explorer → autocare.mdf.
 | T4 | Book appointment | `pickuprequest` + details created, redirected to payment |
 | T5 | Payment (COD/UPI/Card demo) | `Payment` row created, success page |
 | T6 | Center updates booking status | Status changes in `pickuprequest` |
-| T7 | Admin report page | Crystal report opens / downloads as PDF* |
+| T7 | Admin report page | Report GridView opens with data and Print works |
 
-*Report pages need the free Crystal Reports runtime installed on the PC.
+*Report pages need no extra runtime - use the Print button to save as PDF.
 
 ## 12. Advantages & Limitations
 **Advantages:** no manual register, transparent charges, pickup scheduling,
@@ -139,15 +139,15 @@ and a mobile app.
 
 ## 14. Conclusion
 Auto Care demonstrates a complete multi-user web application using
-ASP.NET, ADO.NET, SQL Server and Crystal Reports — covering
+ASP.NET, ADO.NET, SQL Server and printable GridView reports - covering
 authentication, CRUD operations, session cart, billing calculations
 and report generation in one system.
 
 ## 15. References
-- Microsoft Learn — ASP.NET Web Forms & ADO.NET documentation
+- Microsoft Learn â€” ASP.NET Web Forms & ADO.NET documentation
 - Bootstrap 5 documentation (getbootstrap.com)
-- Crystal Reports for Visual Studio documentation
-- W3Schools — HTML/CSS/SQL tutorials
+- ASP.NET GridView and printing (Report folder)
+- W3Schools â€” HTML/CSS/SQL tutorials
 
 ---
 *Screenshots to attach before submission: Home, Service Centers list,

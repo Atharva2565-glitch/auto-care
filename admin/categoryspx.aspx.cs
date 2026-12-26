@@ -13,6 +13,11 @@ public partial class admin_categoryspx : System.Web.UI.Page
     SqlConnection cn = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
     SqlCommand cmd = new SqlCommand();
 
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["admin"] == null) Response.Redirect("~/admin/Adminlogin.aspx");
+    }
+
     protected void btnupload_Click(object sender, EventArgs e)
     {
         if(FileUpload1.HasFile)

@@ -13,6 +13,7 @@ public partial class service_center_addservices : System.Web.UI.Page
     SqlCommand cmd = new SqlCommand();
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/servicelogin.aspx");
         string username = Session["user"].ToString();
         txtsercenname.Text = username;
            

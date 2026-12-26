@@ -13,6 +13,7 @@ public partial class customer_services : System.Web.UI.Page
     SqlCommand cmd = new SqlCommand();
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/login.aspx");
 
     }    
 

@@ -15,6 +15,7 @@ public partial class customer_feedback : System.Web.UI.Page
     string rating;
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/login.aspx");
         string username = Session["user"].ToString();
         txtemail.Text = username;
 

@@ -15,6 +15,7 @@ public partial class customer_booking : System.Web.UI.Page
     float total;
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session["user"] == null) Response.Redirect("~/user/login.aspx");
         cn.Open();
         cmd.CommandText = "select count(pickupid) from pickuprequest";
         cmd.Connection = cn;
@@ -37,35 +38,37 @@ public partial class customer_booking : System.Web.UI.Page
         cn.Close();
 
         txtdate.Text = System.DateTime.Now.ToLongDateString();
-        txttime.Text = Session["user"].ToString();
-
-        cn.Open();
-        cmd.CommandText = "select sum (charges) from cart where Name='" + txtname.Text + "'";
-        cmd.Connection = cn;
-        lbltotal.Text = cmd.ExecuteScalar().ToString();
-        cn.Close();
-
         txttime.Text = System.DateTime.Now.ToShortTimeString();
 
         string username = Session["user"].ToString();
         txtemail.Text = username;
 
         cn.Open();
-        cmd.CommandText = "select Name from Customer where email='" + username + "'";
+        cmd.Parameters.Clear();
+        cmd.CommandText = "select Name from Customer where Email=@Email";
+        cmd.Parameters.AddWithValue("@Email", username);
         cmd.Connection = cn;
-        txtname.Text = cmd.ExecuteScalar().ToString();
+        object nameObj = cmd.ExecuteScalar();
+        txtname.Text = nameObj == null ? "" : nameObj.ToString();
         cn.Close();
 
         cn.Open();
-        cmd.CommandText = "select Email from Customer where email='" + username + "'";
+        cmd.Parameters.Clear();
+        cmd.CommandText = "select Mobile from Customer where Email=@Email";
+        cmd.Parameters.AddWithValue("@Email", username);
         cmd.Connection = cn;
-        txtemail.Text = cmd.ExecuteScalar().ToString();
+        object mobileObj = cmd.ExecuteScalar();
+        txtnumber.Text = mobileObj == null ? "" : mobileObj.ToString();
         cn.Close();
 
+        // Cart total AFTER name is loaded; SUM is NULL when cart is empty, so show 0.
         cn.Open();
-        cmd.CommandText = "select Mobile from Customer where email='" + username + "'";
+        cmd.Parameters.Clear();
+        cmd.CommandText = "select sum(charges) from cart where Name=@Name";
+        cmd.Parameters.AddWithValue("@Name", txtname.Text);
         cmd.Connection = cn;
-        txtnumber.Text = cmd.ExecuteScalar().ToString();
+        object sumObj = cmd.ExecuteScalar();
+        lbltotal.Text = (sumObj == null || sumObj == DBNull.Value) ? "0" : sumObj.ToString();
         cn.Close();
     }
 
