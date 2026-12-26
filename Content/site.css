@@ -285,3 +285,11 @@ body{background:linear-gradient(180deg,#f7f9fc 0%,#edf2f8 100%);}
 .badge-soft{background:#fff1e6;}
 .ac-page-hero{background:radial-gradient(700px 300px at 85% -30%, rgba(249,115,22,.5), transparent), linear-gradient(135deg,#0b1e33,#16406b);}
 .ac-grid-wrap{border:0; border-radius:20px; box-shadow:0 14px 34px rgba(11,30,51,.10);}
+
+/* ===== Design v3: bulletproof navbar + logo (visible on every panel) ===== */
+.ac-navbar{background:#0b1e33 !important; background-image:linear-gradient(90deg,#0b1e33,#123a5f 55%,#0b1e33) !important; min-height:54px; display:flex; align-items:center;}
+.ac-navbar .container-fluid{width:100%;}
+.ac-navbar table, .ac-navbar td{background:transparent !important;}
+.ac-menu a{color:#fff !important; font-size:15px; font-weight:700;}
+.ac-brand img{height:54px !important; width:auto !important; max-width:240px;}
+.ac-topbar{padding:10px 0;}

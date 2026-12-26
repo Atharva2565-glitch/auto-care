@@ -20,7 +20,7 @@
                 <div class="row align-items-center g-3">
                     <div class="col-lg-3 col-md-4 col-6 ac-brand">
                         <a href="home.aspx">
-                            <asp:Image ID="Image1" runat="server" ImageUrl="~/images/Auto care logo.jpeg" AlternateText="Auto Care" CssClass="img-fluid" />
+                            <asp:Image ID="Image1" runat="server" ImageUrl="~/images/logo-new.png" AlternateText="Auto Care" CssClass="img-fluid" />
                         </a>
                     </div>
                     <div class="col-lg-9 col-md-8 col-6 text-end ac-userlinks">

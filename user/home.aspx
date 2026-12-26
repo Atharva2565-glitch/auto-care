@@ -13,7 +13,7 @@
             </div>
             <div class="carousel-inner">
                 <div class="carousel-item active" data-bs-interval="5000">
-                    <img src="../images/Autocareback.jpg" class="d-block w-100" alt="Auto Care service" />
+                    <img src="../images/car%20painting.jpg" class="d-block w-100" alt="Auto Care service" />
                     <div class="ac-hero-caption">
                         <span class="kicker">Trusted Vehicle Care</span>
                         <h1>Complete Auto Care, <br />Under One Roof</h1>

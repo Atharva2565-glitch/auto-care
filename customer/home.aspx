@@ -12,7 +12,7 @@
             </div>
             <div class="carousel-inner">
                 <div class="carousel-item active" data-bs-interval="5000">
-                    <img src="../images/Autocareback.jpg" class="d-block w-100" alt="Auto Care" />
+                    <img src="../images/car%20painting.jpg" class="d-block w-100" alt="Auto Care" />
                     <div class="ac-hero-caption">
                         <span class="kicker">Welcome Back</span>
                         <h1>Your Vehicle,<br />Our Priority</h1>
